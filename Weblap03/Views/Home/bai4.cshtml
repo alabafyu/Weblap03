@@ -1,0 +1,119 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>TO-DO LIST</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            padding: 50px;
+        }
+
+        .todo {
+            width: 400px;
+            background: #fff;
+            padding: 0;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            background: #2f3b46;
+            color: white;
+            border-radius: 5px 5px 0 0;
+        }
+
+            .header input {
+                flex: 1;
+                padding: 10px;
+                border: none;
+                background: #2f3b46;
+                color: white;
+                font-size: 16px;
+            }
+
+                .header input::placeholder {
+                    color: #bbb;
+                }
+
+            .header button {
+                width: 50px;
+                background: #1abc9c;
+                border: none;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+
+            li input[type=checkbox] {
+                margin-right: 10px;
+            }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo">
+        <div class="header">
+            <input id="taskInput" type="text" placeholder="Enter a task">
+            <button onclick="addTask()">+</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let text = input.value.trim();
+            if (text === "") return;
+            createTask(text);
+            input.value = "";
+        }
+
+        function createTask(text) {
+            let li = document.createElement("li");
+            let cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.onchange = toggleDone;
+            let span = document.createElement("span");
+            span.textContent = text;
+            li.appendChild(cb);
+            li.appendChild(span);
+            document.getElementById("taskList").appendChild(li);
+        }
+
+        function toggleDone() {
+            let text = this.nextSibling;
+            if (this.checked) text.classList.add("done");
+            else text.classList.remove("done");
+        }
+
+        // 🟢 Thêm 3 việc sẵn khi mở trang
+        ["Việc 1", "Việc 2", "Việc 3"].forEach(createTask);
+    </script>
+
+</body>
+</html>

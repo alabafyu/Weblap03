@@ -1,0 +1,89 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 5 - Progress Bar</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            padding: 50px;
+        }
+
+        .progress-container {
+            width: 400px;
+            margin: 20px auto;
+        }
+
+        .bar {
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 25px;
+            margin: 20px 0;
+        }
+
+        .fill {
+            height: 100%;
+            width: 0%;
+            color: white;
+            font-weight: bold;
+            text-align: right;
+            padding-right: 10px;
+            line-height: 25px;
+            border-radius: 20px;
+        }
+
+        .purple {
+            background: purple;
+        }
+
+        .green {
+            background: seagreen;
+        }
+
+        .orange {
+            background: darkorange;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-container">
+        <div class="bar">
+            <div class="fill purple" id="bar1">0%</div>
+        </div>
+        <div class="bar">
+            <div class="fill green" id="bar2">0%</div>
+        </div>
+        <div class="bar">
+            <div class="fill orange" id="bar3">0%</div>
+        </div>
+    </div>
+
+    <script>
+  
+    function animateProgress(id, target) {
+      let bar = document.getElementById(id);
+      let width = 0;
+      let timer = setInterval(() => {
+        if (width >= target) {
+          clearInterval(timer);
+        } else {
+          width++;
+          bar.style.width = width + "%";
+          bar.textContent = width + "%";
+        }
+      }, 20);
+    }
+
+   
+    animateProgress("bar1", 60);
+    animateProgress("bar2", 30);
+    animateProgress("bar3", 53);
+    </script>
+</body>
+</html>

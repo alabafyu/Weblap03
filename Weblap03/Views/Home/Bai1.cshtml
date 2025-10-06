@@ -1,0 +1,102 @@
+﻿@{
+    Layout = null;
+}
+
+
+<html>
+<head>
+    <title>Validate</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <script language="JavaScript">
+
+
+function getValue(id) {
+return document.getElementById(id).value.trim();
+}
+
+function showError(key, mess) {
+}
+document.getElementById(key + '_error').innerHTML = mess;
+
+        function validate() {
+            var flag = true;
+           
+            var username = getValue('username');
+            if (username == '' || username.length < 5 || !/^[a-zA-Z0-9]+$/.test(username)) {
+                flag = false;
+                showError('username', 'Vui lòng kiểm tra lại Username');
+            }
+           
+            var password = getValue('password');
+            var repassword = getValue('repassword');
+            if (password == '' || password.length < 8) {
+                flag = false;
+                showError('password', 'Vui lòng kiểm tra lại Password');
+            }
+            var repassword = getValue('repassword');
+            if (password != repassword) {
+                flag = false;
+                showError('repassword', 'Vui lòng kiểm tra nhập lại Password');
+            }
+            return flag;
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <table border="1" cellpadding="10">
+            <tr><th colspan="2" style="text-align: center;"><h4>Phiếu tham gia Câu Lạc Bộ tin học LUBU</h4></th></tr>
+            <tr>
+                <td>Mã Sinh Viên: </td>
+                <td>
+                    <input type="text" id="Nhập mã sinh viên" name="nhập mã sinh viên" value="" />
+                    <span id="username_error"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>Họ và Tên: </td>
+                <td>
+                    <input type="text" id="Họ và Tên" name="Họ và tên" value="" />
+                    <span id="Họ và Tên_error"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>Tuổi : </td>
+                <td>
+                    <input type="text" id="Tuổi" name="Tuổi" value="" />
+                    <span id="Tuổi<18_error"></span>
+                </td>
+            </tr>
+            <tr>
+                <td> Ngoại Ngữ :</td>
+                <td>
+                    <input type="checkbox" id="anh">Anh
+                    <input type="checkbox" id="phap">Pháp
+                    <input type="checkbox" id="nhat">Nhật
+                </td>
+            </tr>
+            <tr>
+                <td>Chuyên ngành:</td>
+                <td>
+                    <select id="nganh" onchange="chonNganh()">
+                        <option value="">--Chọn--</option>
+                        <option value="ht">Hệ thống</option>
+                        <option value="pm">Phần mềm</option>
+                        <option value="mm">Mạng máy tính</option>
+                    </select>
+            </tr>
+            <tr>
+                <td>Sở trường:</td>
+                <td><input id="soTruong" readonly></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="submit" onclick="return validate();" id="btn" name="btn"
+                           value="Đăng ký" />
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

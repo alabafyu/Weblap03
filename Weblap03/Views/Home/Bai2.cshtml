@@ -1,0 +1,122 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        color: #222;
+    }
+
+    table {
+        margin: 0 auto;
+        border-collapse: collapse;
+        width: 600px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 10px;
+    }
+
+    td {
+        padding: 6px;
+        vertical-align: middle;
+    }
+
+    input[type="text"] {
+        width: 95%;
+        padding: 4px;
+        border: 1px solid #aaa;
+        border-radius: 3px;
+    }
+
+    button {
+        padding: 5px 10px;
+        margin-right: 5px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+    #btnVP {
+        background-color: #007bff;
+        color: white;
+    }
+
+    #btnNR {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #btnLuu {
+        background-color: #dc3545;
+        color: white;
+        width: 80px;
+    }
+
+    td[colspan="2"] {
+        text-align: center;
+    }
+
+    td[id^="tb"] {
+        font-size: 13px;
+        color: red;
+        font-style: italic;
+    }
+</style>
+
+<h2>Thông tin giao hàng</h2>
+
+<table>
+    <tr>
+        <td>Tên:</td>
+        <td><input type="text" id="ten" /></td>
+        <td id="tbTen"></td>
+    </tr>
+    <tr>
+        <td>Địa chỉ nhận hàng:</td>
+        <td><input type="text" id="diachi" /></td>
+        <td id="tbDiachi"></td>
+    </tr>
+    <tr>
+        <td>Số điện thoại:</td>
+        <td><input type="text" id="sdt" /></td>
+        <td id="tbSdt"></td>
+    </tr>
+    <tr>
+        <td>Tỉnh / Thành phố:</td>
+        <td><input type="text" id="tp" /></td>
+        <td id="tbTp"></td>
+    </tr>
+    <tr>
+        <td>Quận / Huyện:</td>
+        <td><input type="text" id="quan" /></td>
+        <td id="tbQuan"></td>
+    </tr>
+    <tr>
+        <td>Phường / Xã:</td>
+        <td><input type="text" id="phuong" /></td>
+        <td id="tbPhuong"></td>
+    </tr>
+    <tr>
+        <td>Loại giao hàng:</td>
+        <td>
+            <button id="btnVP" type="button" onclick="chonVP()">Văn phòng</button>
+            <button id="btnNR" type="button" onclick="chonNR()">Nhà riêng</button>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <button id="btnLuu" type="button" onclick="luu()">Lưu</button>
+        </td>
+    </tr>
+</table>
